@@ -810,7 +810,6 @@ class Query:
                         )
                     stmt = stmt.where(exp)
 
-                    # stmt = stmt.where(stat_ref.bitwise_and(1) == 0)
 
             # Report the constructed SQL query
             self.db_connection.logger.debug(f"Executing query: {stmt}")
