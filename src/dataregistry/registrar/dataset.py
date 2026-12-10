@@ -710,7 +710,7 @@ class DatasetTable(BaseTable):
             self._delete_by_id(prev.dataset_id)
 
         # Update our cached version of the previous dataset's status
-        if self.db_connection.schema:
+        if self.db_connection.schema is not None:
             tbl_name = self.db_connection.schema + ".dataset"
         else:
             tbl_name = "dataset"
