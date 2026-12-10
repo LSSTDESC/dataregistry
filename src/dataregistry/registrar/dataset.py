@@ -728,7 +728,7 @@ class DatasetTable(BaseTable):
         with self._engine.connect() as conn:
             update_stmt = (
                 update(dataset_table)
-                .where(dataset_table.c.dataset_id == previous_datasets[-1].dataset_id)
+                .where(dataset_table.c.dataset_id == prev.dataset_id)
                 .values(
                     status=set_dataset_status(prev_status, replaced=True),
                     replace_id=prim_key,
